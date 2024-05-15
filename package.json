@@ -12,6 +12,8 @@
     "@phosphor-icons/react": "^2.1.5",
     "antd": "^5.16.4",
     "next": "^14.2.3",
+    "next-base64": "^1.1.0",
+    "phosphor-react": "^1.4.1",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
     "react-icons": "^4.4.0",

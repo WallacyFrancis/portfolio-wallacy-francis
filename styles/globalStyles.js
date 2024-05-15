@@ -1,4 +1,5 @@
 import { createGlobalStyle } from 'styled-components'
+import { defaultTheme } from './configThemes'
 
 export default createGlobalStyle`
   body {
@@ -6,7 +7,7 @@ export default createGlobalStyle`
   margin: 0;
   font-family: 'Roboto', 'Oxygen',
     'Ubuntu', 'Fira Sans', sans-serif;
-    background-color: #f5dd9d;
+    background-color: ${props => props.theme?.background || defaultTheme.background};
   }
 
   h1,
@@ -14,7 +15,7 @@ export default createGlobalStyle`
   h3,
   h4,
   h5 {
-    color: #506266;
+    color: ${props => props.theme?.text || defaultTheme.text};
   }
 
   a {
@@ -27,11 +28,11 @@ export default createGlobalStyle`
   }
 
   :root {
-    --primary-color: #92a68a;
-    --secondary-color: #bcc499;
-    --third-color: #7b8f8a;
-    --global-padding: 0px 10px;
-    --audiency-font: 'Roboto', sans-serif;
-    --audiency-text-color: #506266;
+    --primary-color: ${props => props.theme?.primary || defaultTheme.primary};
+    --secondary-color: ${props => props.theme?.secondary || defaultTheme.secondary};
+    --third-color: ${props => props.theme?.third || defaultTheme.third};
+    --text-color: ${props => props.theme?.text || defaultTheme.text};
+    --global-padding: 0px 20px;
+    --font-family: 'Roboto', sans-serif;
   }
 `

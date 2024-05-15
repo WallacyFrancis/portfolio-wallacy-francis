@@ -1,28 +1,51 @@
 'use client'
-import { ConfigProvider, theme } from 'antd'
+import { useCallback, useState, useEffect } from 'react'
+import { ConfigProvider } from 'antd'
 import ptBR from 'antd/lib/locale/pt_BR'
+import { ThemeProvider } from 'styled-components'
 
-import GlobalStyles from '../styles/globalStyles'
+import GlobalStyles from '@/styles/globalStyles'
+import { useTheme } from '@/hooks/useTheme'
+import { defaultTheme, themes } from '@/styles/configThemes'
+import Header from '@/components/Header'
+
 
 export default function RootLayout({ children }) {
+  const [loading, setLoading] = useState(true)
+  const [theme, setTheme] = useTheme('theme', defaultTheme)
+
+  const toggleTheme = useCallback(({ target }) => {
+    const { name } = target
+    const currentTheme = themes.filter(t => t.name === name)[0]
+
+    setTheme(currentTheme)
+  }, [setTheme, theme])
+
+  useEffect(() => {
+    setLoading(false)
+  }, [])
+
+  if (loading) {
+    return null
+  }
+
   return (
     <ConfigProvider
       locale={ptBR}
       theme={{
         token: {
-          colorPrimary: '#92a68a',
-          colorLink: '#bcc499',
-          colorLinkHover: '#bcc499',
-          colorInfo: '#7b8f8a',
-          colorPrimaryActive: '#92a68a',
+          colorPrimary: theme.primary,
+          colorLink: theme.primary,
+          colorLinkHover: theme.secondary,
+          colorPrimaryActive: theme.primary,
           borderRadius: 4
         },
         components: { Modal: { wireframe: true }},
       }}
     >
+      <ThemeProvider theme={theme || defaultTheme}>
       <html lang="pt-br">
-        <head />
-
+        <Header toggleTheme={toggleTheme} />
         <body>  
           <div>
             {children}
@@ -31,6 +54,7 @@ export default function RootLayout({ children }) {
           <GlobalStyles />    
         </body>
       </html>
+      </ThemeProvider>
     </ConfigProvider>
   )
 }

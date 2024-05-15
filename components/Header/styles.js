@@ -1,88 +1,34 @@
-import styled from 'styled-components';
+import styled from 'styled-components'
+import { hexToRgba } from '@/styles/configThemes'
 
 export const Container = styled.div`
-  height: 100px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-bottom: 1px solid white;
-`;
+  height: 80px;
+  width: 100%;
+  position: fixed;
+  top: 0;
+  left: 0;
+  /* border-bottom: 1px solid white; */
+  padding: 20px 20px 0 20px;
+  box-shadow: 2px 2px 5px ${hexToRgba('#000000', 0.2)};
+  background-color: ${p => p.theme.secondary};
+`
 
-export const Content = styled.div`
-  width: 1120px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0 20px;
-`;
+export const ContentPopover = styled.div`
+  max-width: 120px;
+`
 
-export const Title = styled.div`
-  font-size: 30px;
-`;
-
-export const NavLinks = styled.nav`
-  display: flex;
-  gap: 20px;
-  @media (max-width: 560px) {
-    flex-direction: column;
-    background-color: #161616;
-    position: fixed;
-    height: 100%;
-    gap: 0px;
-    top: 0px;
-    right: 0px;
-    width: 60%;
-    right: ${props => props.sidebar ? '0' : '-100%'};
-    transition: 0.5s;
-    a {
-      margin-top: 100px;
-      display: flex;
-      align-items: center;
-      justify-content: space-around;
-    }
-  }
-`;
-
-export const Ancora = styled.a`
-  font-size: 20px;
-  height: 99px;
-  transition: 0.3s;
-  
-  &.active {
-    background-color: black;
-  }
-  @media (min-width: 560px) {
-    align-items: center;
-    display: flex;
-    padding: 0px 10px;
-  }
-`;
-
-export const Menu = styled.div`
-  font-size: 30px;
-  display: none;
+export const ButtonTheme = styled.button`
+  border: none;
+  width: 20px;
+  height: 20px;
+  background-color: ${p => p.color};
+  border-radius: 50%;
   cursor: pointer;
-  
-  @media (max-width: 560px) {
-    display: flex;
+  box-shadow: 0 0 0 0 2px ${hexToRgba('#000000', 0.2)};
+
+  &:hover {
+    background-color: ${p => hexToRgba(p.color, 0.80)};
+    transition: 450ms;
   }
-`;
+`
 
-export const CloseSidebar = styled.div`
-  font-size: 30px;
-  right: 15px;
-  top: 35px;
-  position: absolute;
-  display: none;
-  cursor: pointer;
-  
-  @media (max-width: 560px) {
-    display: flex;
-  }
-`;
-
-export const ContentTitle = styled.div`
-  text-align: end;
-`;
-
-export const SubTitle = styled.span``;
