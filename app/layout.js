@@ -8,6 +8,7 @@ import GlobalStyles from '@/styles/globalStyles'
 import { useTheme } from '@/hooks/useTheme'
 import { defaultTheme, themes } from '@/styles/configThemes'
 import Header from '@/components/Header'
+import { GlobalProvider } from '@/context/global'
 
 
 export default function RootLayout({ children }) {
@@ -26,7 +27,7 @@ export default function RootLayout({ children }) {
   }, [])
 
   if (loading) {
-    return null
+    return 'Carregando...'
   }
 
   return (
@@ -44,16 +45,18 @@ export default function RootLayout({ children }) {
       }}
     >
       <ThemeProvider theme={theme || defaultTheme}>
-      <html lang="pt-br">
-        <Header toggleTheme={toggleTheme} />
-        <body>  
-          <div>
-            {children}
-          </div>
+        <html lang="pt-br">
+          <GlobalProvider>
+            <Header toggleTheme={toggleTheme} />
+            <body>  
+              <div>
+                {children}
+              </div>
 
-          <GlobalStyles />    
-        </body>
-      </html>
+              <GlobalStyles />    
+            </body>
+          </GlobalProvider>
+        </html>
       </ThemeProvider>
     </ConfigProvider>
   )

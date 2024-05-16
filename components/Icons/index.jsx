@@ -1,5 +1,7 @@
 'use client'
-import { Palette, House, Lightning, Briefcase, Presentation, Scroll } from "phosphor-react"
+import { 
+  Palette, House, Lightning, Briefcase, Presentation, Scroll,
+} from "phosphor-react"
 
 export const IconPalette = ({ size, margin, color, weight }) => (
   <Palette size={size} weight={weight || 'thin'} style={{ margin: `${margin}` }} color={color} />
