@@ -1,27 +1,23 @@
-## Seja bem vindo ao meu portfólio
+# Portfólio — Wallacy Francis
 
-Neste documento trago apenas um pouco de meus conhecimentos, e uma aplicação simples capas de compartilhar apenas parte de minhas habilidades, com intuito de que me conheçam um pouco mais e entre em contato para compartilhar experiências até mesmo criar um networking
-
-### Para baixar este projeto basta apenas colar em seu terminal
+Next.js 16 + Tailwind CSS v4.
 
 ```bash
-  git clone git@github.com:WallacyFrancis/portfolio-wallacy-francis.git
+yarn dev     # http://localhost:3000
+yarn build
 ```
 
-### E para rodar a aplicação localmente
+## Onde trocar o conteúdo
 
-```bash
-yarn dev
-```
+- `content/site.ts`: nome, bio, links, experiência e frases do terminal
+- `content/projects.ts`: projetos
+- `content/articles/*.md`: artigos
+- `content/tech-stack.ts`: tecnologias
+- `public/avatar.svg`: foto (aponte `PROFILE.avatar` para o novo arquivo)
 
-O servidor está configurado para que a aplicaçõ rode em [http://localhost:3000](http://localhost:3000)
+Textos entre `[colchetes]` são provisórios.
 
+## Crédito
 
-### Tecnologias
-
-Para o desenvolvimento deste portifólio pessoal, utilizei a framework NextJs com styled-components
-
-### Visite o link deste projeto em
-
-
-
+Design baseado no template [louai.tech](https://github.com/Louai-Zokerburg/louai).
+O repositório original não tem um arquivo de licença.
