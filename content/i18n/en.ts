@@ -87,7 +87,7 @@ export const en = {
     },
   },
   backToTop: "Back to top",
-  footer: { builtBy: "Built by", basedOn: "design based on" },
+  footer: { builtBy: "Built by" },
 };
 
 export type Messages = typeof en;

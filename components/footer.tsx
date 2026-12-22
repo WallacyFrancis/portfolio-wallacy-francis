@@ -11,10 +11,7 @@ export async function Footer() {
     <footer className="w-full border-t md:border-b">
       <div className="mx-auto flex max-w-3xl flex-col-reverse items-center justify-between gap-4 px-4 py-3 lg:flex-row">
         <p className="text-sm text-foreground/70">
-          {ui.footer.builtBy} <span className="font-medium text-primary">{SITE.name}</span> • {ui.footer.basedOn}{" "}
-          <a href="https://github.com/Louai-Zokerburg/louai" className="link-inline font-medium text-primary">
-            louai.tech
-          </a>
+          {ui.footer.builtBy} <span className="font-medium text-primary">{SITE.name}</span>
         </p>
         <div className="flex items-center justify-center gap-2">
           {SOCIAL_LINKS.map(link => {

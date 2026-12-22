@@ -8,7 +8,7 @@ export const SITE = {
 export const PROFILE = {
   displayName: "Wallacy Francis",
   role: "Frontend Software Engineer",
-  slogan: "React, Next.js, TypeScript · Florianópolis, Brazil",
+  slogan: "React, Next.js, TypeScript, React Native · Florianópolis, Brazil",
   avatar: "/avatar.jpg",
   email: "wallacy_francis@hotmail.com",
   shellPath: "~/wallacy",

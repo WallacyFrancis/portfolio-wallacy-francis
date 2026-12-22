@@ -89,14 +89,14 @@ export const pt: Translation = {
       },
     },
     backToTop: "Voltar ao topo",
-    footer: { builtBy: "Feito por", basedOn: "design baseado em" },
+    footer: { builtBy: "Feito por" },
   },
   site: {
     description: "Engenheiro de Software Frontend especializado em React, Next.js e TypeScript, criando aplicações web e mobile confiáveis e escaláveis.",
   },
   profile: {
     role: "Engenheiro de Software Frontend",
-    slogan: "React, Next.js, TypeScript · Florianópolis, Brasil",
+    slogan: "React, Next.js, TypeScript, React Native · Florianópolis, Brasil",
     about:
       "Engenheiro de Software Frontend com mais de 4 anos de experiência construindo, modernizando e escalando aplicações web em React, Next.js e TypeScript, transformando requisitos complexos de produto em interfaces confiáveis e fáceis de manter.\n\nNa Audiency Brasil (uma plataforma que atende anunciantes, artistas e emissoras), combino entrega prática em frontend e mobile com a liderança técnica de uma squad enxuta de até 3 engenheiros. Também atuo em toda a stack com Node.js, Python, APIs REST, bancos de dados e automação de fluxos, e contribuo ativamente como organizador e palestrante na Python Floripa.",
     currently: [
