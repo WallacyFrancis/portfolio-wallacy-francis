@@ -1,6 +1,6 @@
 import { ACCENT_OPTIONS, DEFAULT_PREFS, PREFS_KEY } from "@/lib/prefs";
 
-/** Aplica as preferências antes da primeira pintura, para não piscar o tema. */
+/** Applies preferences before first paint, so the theme does not flash. */
 const script = `(function(){
   var c=${JSON.stringify({ key: PREFS_KEY, defaults: DEFAULT_PREFS, accents: ACCENT_OPTIONS })};
   var allowed={theme:["light","dark","system"],accent:c.accents,corners:["sharp","soft"],lines:["dashed","solid"],iconMotion:["on","off"]};

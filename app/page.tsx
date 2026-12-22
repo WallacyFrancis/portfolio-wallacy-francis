@@ -19,7 +19,6 @@ export default function Home() {
         <ExperienceSection />
         <Pattern />
         <LatestArticles />
-        <Pattern />
         <FeaturedProjects />
         <Pattern />
         <TechStack />

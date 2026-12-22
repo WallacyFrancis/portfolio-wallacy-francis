@@ -31,7 +31,7 @@ export default async function ProjectPage({ params }: Props) {
     { eyebrow: "main points", items: project.points },
     { eyebrow: "what i worked on", items: project.workedOn },
     { eyebrow: "what i learned", items: project.learned },
-  ];
+  ].filter(section => section.items.length > 0);
 
   return (
     <>

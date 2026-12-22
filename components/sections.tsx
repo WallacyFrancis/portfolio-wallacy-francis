@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { Box, BoxContent, BoxHeader } from "@/components/ui";
+import { Box, BoxContent, BoxHeader, Pattern } from "@/components/ui";
 import { ArticleItem, ProjectItem } from "@/components/items";
 import { PositionItem } from "@/components/position-item";
 import { EXPERIENCES, PROFILE } from "@/content/site";
@@ -81,17 +81,23 @@ function SeeAll({ href, label }: { href: string; label: string }) {
   );
 }
 
+/** Renders nothing, separator included, until there is a published article. */
 export function LatestArticles() {
+  const articles = getArticles().slice(0, 3);
+  if (articles.length === 0) return null;
   return (
-    <Box>
-      <BoxHeader className="pb-4" eyebrow="latest articles" id="latest-articles" />
-      <div className="flex w-full flex-col">
-        {getArticles().slice(0, 3).map(article => (
-          <ArticleItem key={article.id} article={toMeta(article)} />
-        ))}
-      </div>
-      <SeeAll href="/articles" label="all articles" />
-    </Box>
+    <>
+      <Box>
+        <BoxHeader className="pb-4" eyebrow="latest articles" id="latest-articles" />
+        <div className="flex w-full flex-col">
+          {articles.map(article => (
+            <ArticleItem key={article.id} article={toMeta(article)} />
+          ))}
+        </div>
+        <SeeAll href="/articles" label="all articles" />
+      </Box>
+      <Pattern />
+    </>
   );
 }
 

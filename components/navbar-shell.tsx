@@ -41,7 +41,7 @@ function place({ source, target, clone }: Morph, t: number) {
   clone.hidden = false;
 }
 
-/** Na home, avatar e nome "voam" do perfil até o cabeçalho conforme a rolagem. */
+/** On the home page, avatar and name "fly" from the profile to the header on scroll. */
 function useProfileMorph(ref: React.RefObject<HTMLElement | null>, pathname: string) {
   useEffect(() => {
     const nav = ref.current;

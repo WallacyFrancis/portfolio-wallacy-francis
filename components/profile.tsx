@@ -75,7 +75,7 @@ export function Profile() {
         <BoxContent className="p-0">
           <ul className="grid sm:grid-cols-2">
             {PROFILE_LINKS.map(link => (
-              <li key={link.title} className="border-b last:border-b-0 sm:odd:border-r sm:[&:nth-last-child(-n+2)]:border-b-0">
+              <li key={link.title} className="border-b last:border-b-0 sm:odd:border-r sm:last:odd:col-span-2 sm:last:odd:border-r-0 sm:[&:nth-last-child(2):nth-child(odd)]:border-b-0">
                 {"copy" in link ? (
                   <CopyEmail email={link.copy}>
                     <LinkCell link={link} />

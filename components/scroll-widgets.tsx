@@ -6,7 +6,7 @@ import { ChevronUp } from "lucide-react";
 import { HOME_SECTIONS } from "@/content/site";
 import { buttonVariants, cn } from "@/lib/utils";
 
-/** Roda `update` na rolagem e no redimensionamento. */
+/** Runs `update` on scroll and resize. */
 function useOnScroll(update: () => void) {
   useEffect(() => {
     let frame = 0;

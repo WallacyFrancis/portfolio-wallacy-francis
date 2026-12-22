@@ -10,13 +10,17 @@ export const metadata: Metadata = { title: "Software Engineering Notes" };
 export default function ArticlesPage() {
   const articles = getArticles().map(toMeta);
   return (
-    <PageLayout path="/articles" description="Notes on backend, frontend and system design: deep dives, series and hands-on guides.">
+    <PageLayout path="/articles" description="Notes on frontend engineering, architecture, and automation.">
       <Pattern />
       <Box>
         <BoxHeader eyebrow="articles" />
-        <Suspense fallback={<ArticleFiltersFallback articles={articles} />}>
-          <ArticleFilters articles={articles} />
-        </Suspense>
+        {articles.length === 0 ? (
+          <p className="p-4 text-sm text-muted-foreground">No articles published yet.</p>
+        ) : (
+          <Suspense fallback={<ArticleFiltersFallback articles={articles} />}>
+            <ArticleFilters articles={articles} />
+          </Suspense>
+        )}
       </Box>
       <Pattern />
     </PageLayout>

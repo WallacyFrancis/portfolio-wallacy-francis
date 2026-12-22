@@ -23,6 +23,7 @@ export type Heading = { slug: string; text: string; depth: number };
 const DIR = path.join(process.cwd(), "content/articles");
 
 export function getArticles(): Article[] {
+  if (!fs.existsSync(DIR)) return [];
   return fs
     .readdirSync(DIR)
     .filter(file => file.endsWith(".md"))

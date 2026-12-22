@@ -47,7 +47,7 @@ export function CustomizerTrigger() {
   );
 }
 
-/** Troca de tema com a revelação circular a partir do botão clicado. */
+/** Switches theme with a circular reveal starting at the clicked button. */
 function changePrefs(next: Prefs, origin: Element | null, commit: () => void) {
   const root = document.documentElement;
   const themeFlips = root.classList.contains("dark") !== prefersDark(next);
