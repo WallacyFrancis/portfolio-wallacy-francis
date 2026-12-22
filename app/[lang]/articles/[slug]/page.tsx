@@ -10,6 +10,8 @@ import { ReadingProgress, Toc } from "@/components/scroll-widgets";
 import { Box, BoxContent, BoxHeader, LinkBtn, Spacer } from "@/components/ui";
 import { getArticles, renderArticle, toMeta } from "@/lib/articles";
 import { capitalizeFirstLetter } from "@/lib/utils";
+import { getPageContent } from "@/lib/content";
+import { localePath } from "@/lib/i18n";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -26,6 +28,7 @@ const dateFormat = new Intl.DateTimeFormat("en-GB", { day: "2-digit", month: "2-
 
 export default async function ArticlePage({ params }: Props) {
   const { slug } = await params;
+  const { lang, ui } = await getPageContent();
   const articles = getArticles();
   const index = articles.findIndex(item => item.id === slug);
   const article = articles[index];
@@ -45,7 +48,7 @@ export default async function ArticlePage({ params }: Props) {
       <main aria-label="Main content" className="min-h-screen">
         <div className="mx-auto max-w-3xl">
           <Spacer className="h-14">
-            <LinkBtn label="Back to articles" tooltip="Back to articles" tooltipSide="right" iconOnly className="absolute bottom-2 left-2 z-1" href="/articles">
+            <LinkBtn label={ui.articles.back} tooltip={ui.articles.back} tooltipSide="right" iconOnly className="absolute bottom-2 left-2 z-1" href={localePath(lang, "/articles")}>
               <ArrowLeft />
             </LinkBtn>
           </Spacer>
@@ -74,12 +77,12 @@ export default async function ArticlePage({ params }: Props) {
           {(prev || next) && (
             <>
               <Spacer />
-              <nav aria-label="More articles" className="grid divide-y sm:grid-cols-2 sm:divide-x sm:divide-y-0">
+              <nav aria-label={ui.articles.more} className="grid divide-y sm:grid-cols-2 sm:divide-x sm:divide-y-0">
                 {prev ? (
-                  <Link href={`/articles/${prev.id}`} className="group flex flex-col gap-1 p-4 transition-colors hover:bg-muted/40">
+                  <Link href={localePath(lang, `/articles/${prev.id}`)} className="group flex flex-col gap-1 p-4 transition-colors hover:bg-muted/40">
                     <span className="flex items-center gap-1 font-mono text-xs text-muted-foreground">
                       <ArrowLeft className="size-3.5 transition-transform group-hover:-translate-x-1 group-hover:text-brand" />
-                      previous
+                      {ui.articles.previous}
                     </span>
                     <span className="font-semibold"><span className="link-underline">{prev.title}</span></span>
                   </Link>
@@ -87,9 +90,9 @@ export default async function ArticlePage({ params }: Props) {
                   <span />
                 )}
                 {next && (
-                  <Link href={`/articles/${next.id}`} className="group flex flex-col items-end gap-1 p-4 text-right transition-colors hover:bg-muted/40">
+                  <Link href={localePath(lang, `/articles/${next.id}`)} className="group flex flex-col items-end gap-1 p-4 text-right transition-colors hover:bg-muted/40">
                     <span className="flex items-center gap-1 font-mono text-xs text-muted-foreground">
-                      next
+                      {ui.articles.next}
                       <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-1 group-hover:text-brand" />
                     </span>
                     <span className="font-semibold"><span className="link-underline">{next.title}</span></span>
@@ -102,10 +105,10 @@ export default async function ArticlePage({ params }: Props) {
             <>
               <Spacer />
               <Box>
-                <BoxHeader className="pb-4" eyebrow={`more in ${article.series}`} />
+                <BoxHeader className="pb-4" eyebrow={`${ui.articles.moreIn} ${article.series}`} />
                 <div className="flex w-full flex-col">
                   {inSeries.map(item => (
-                    <ArticleItem key={item.id} article={toMeta(item)} />
+                    <ArticleItem key={item.id} article={toMeta(item)} lang={lang} />
                   ))}
                 </div>
               </Box>

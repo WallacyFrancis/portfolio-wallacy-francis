@@ -29,7 +29,7 @@ There is no linter and no test suite. Verify changes with `yarn build` and by vi
 
 Placeholder text is written in `[square brackets]`.
 
-**Static generation.** `app/articles/[slug]` and `app/projects/[projectId]` use `generateStaticParams` with `dynamicParams = false`, so only existing articles/projects build; unknown ids 404.
+**Static generation.** `app/[lang]/articles/[slug]` and `app/[lang]/projects/[projectId]` use `generateStaticParams` with `dynamicParams = false`, so only existing articles/projects build; unknown ids 404.
 
 **Markdown.** Two renderers:
 - `lib/articles.ts` (`server-only`): reads/parses articles with gray-matter, computes read time, filters drafts, and `renderArticle()` renders with markdown-it + Shiki (dual light/dark themes, a fixed `LANGS` list, heading ids collected for the table of contents, code blocks with a copy button).
@@ -37,9 +37,11 @@ Placeholder text is written in `[square brackets]`.
 
 **Search.** `lib/search.ts` (`server-only`) builds the whole search index on the server from pages, home sections, articles (full text), projects, experience and social links, and passes it to the client `components/search.tsx`. New content types or sections need an entry here to be searchable.
 
-**User preferences (theme, accent, corners, lines, icon motion).** Stored in `localStorage` under `site-prefs` and applied as `class="dark"` plus `data-accent`/`data-corners`/`data-lines`/`data-icon-motion` on `<html>`; `app/globals.css` styles those attributes. Logic is in `lib/prefs.ts`, UI in `components/customizer.tsx`. `components/prefs-script.tsx` is an inline script in `<head>` that applies them before first paint; it **duplicates the allowed values** from `lib/prefs.ts`, so adding an option means updating both files and the CSS.
+**Languages.** English at `/`, Portuguese at `/pt`, Spanish at `/es`. Pages live in `app/[lang]`; `next.config.mjs` rewrites the unprefixed paths to `/en` (a new page needs an entry in `ENGLISH_PATHS`). English content is in `content/*.ts`, interface strings in `content/i18n/en.ts`, translations in `content/i18n/pt.ts` and `es.ts`. `content/index.ts` merges them: Server Components call `getPageContent()` (`lib/content.ts`), Client Components use `useI18n()`. Translated experiences follow the order of `EXPERIENCES`, and projects are keyed by id, so changing content means updating the translations too. Build internal links with `localePath()`. Articles are not translated.
 
-**Styling.** Tailwind v4 is configured in CSS (`app/globals.css`: `@theme`, `@custom-variant dark`, typography plugin), not in a `tailwind.config`. `app/mdx.css` styles rendered article HTML. `cn()` is in `lib/utils.ts`. Path alias `@/*` maps to the repo root.
+**Theme.** One fixed dark theme defined in `app/globals.css`; there is no theme picker.
+
+**Styling.** Tailwind v4 is configured in CSS (`app/globals.css`: `@theme`, typography plugin), not in a `tailwind.config`. `app/mdx.css` styles rendered article HTML. `cn()` is in `lib/utils.ts`. Path alias `@/*` maps to the repo root.
 
 ## Credit
 

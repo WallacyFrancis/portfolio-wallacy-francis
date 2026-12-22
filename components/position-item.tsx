@@ -2,6 +2,7 @@
 
 import { useId, useState } from "react";
 import { ChevronDown, Code2 } from "lucide-react";
+import { useI18n } from "@/components/i18n-provider";
 import { Badge } from "@/components/ui";
 import type { ExperiencePosition } from "@/content/site";
 
@@ -16,6 +17,7 @@ export function PositionItem({
 }) {
   const [open, setOpen] = useState(defaultOpen);
   const panelId = useId();
+  const { ui } = useI18n();
 
   return (
     <div className="group/position" data-open={open}>
@@ -55,7 +57,7 @@ export function PositionItem({
           onClick={() => setOpen(value => !value)}
           className="mt-1 ml-7 flex cursor-pointer items-center gap-1 rounded-sm border px-2 py-0.5 font-mono text-[11px] text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
         >
-          <span>{open ? "show less" : "show more"}</span>
+          <span>{open ? ui.home.showLess : ui.home.showMore}</span>
           <ChevronDown className="size-3 transition-transform duration-300 group-data-[open=true]/position:rotate-180" />
         </button>
       </div>

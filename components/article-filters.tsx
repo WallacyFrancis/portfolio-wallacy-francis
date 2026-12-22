@@ -2,8 +2,10 @@
 
 import { useSearchParams } from "next/navigation";
 import { ListOrdered } from "lucide-react";
+import { useI18n } from "@/components/i18n-provider";
 import { ArticleItem } from "@/components/items";
 import type { ArticleMeta } from "@/lib/articles";
+import { localePath } from "@/lib/i18n";
 import { humanize } from "@/lib/utils";
 
 type Filter = { key: "category" | "series"; value: string };
@@ -18,6 +20,7 @@ function countBy(values: string[]) {
 }
 
 function FilterList({ articles, requested }: { articles: ArticleMeta[]; requested: Filter }) {
+  const { lang, ui } = useI18n();
   const filters = [
     { key: "category" as const, value: "", count: articles.length },
     ...countBy(articles.map(a => a.category)).map(([value, count]) => ({ key: "category" as const, value, count })),
@@ -30,26 +33,27 @@ function FilterList({ articles, requested }: { articles: ArticleMeta[]; requeste
     .sort((a, b) => (active.key === "series" ? a.published - b.published : b.published - a.published));
 
   const select = (filter: Filter) => {
-    const next = same(filter, active) || !filter.value ? "/articles" : `/articles?${filter.key}=${filter.value}`;
+    const query = same(filter, active) || !filter.value ? "" : `?${filter.key}=${filter.value}`;
+    const next = localePath(lang, `/articles${query}`);
     window.history.replaceState(null, "", next);
   };
 
   return (
     <>
-      <div role="group" aria-label="Filter articles" className="flex flex-wrap gap-2 p-4">
+      <div role="group" aria-label={ui.articles.filter} className="flex flex-wrap gap-2 p-4">
         {filters.map(filter => (
           <button type="button" key={`${filter.key}-${filter.value}`} className={chipClass} aria-pressed={same(filter, active)} onClick={() => select(filter)}>
             {filter.key === "series" && <ListOrdered className="size-3.5 text-brand" />}
-            <span>{filter.value ? humanize(filter.value) : "all"}</span>
-            {filter.key === "series" && <span className="font-mono text-xs text-muted-foreground">series</span>}
+            <span>{filter.value ? humanize(filter.value) : ui.articles.all}</span>
+            {filter.key === "series" && <span className="font-mono text-xs text-muted-foreground">{ui.articles.series}</span>}
             <span className="font-mono text-xs text-muted-foreground">{filter.count}</span>
           </button>
         ))}
       </div>
-      <p className="sr-only" aria-live="polite">{`${visible.length} articles`}</p>
+      <p className="sr-only" aria-live="polite">{`${visible.length} ${ui.articles.count}`}</p>
       <div className="flex w-full flex-col">
         {visible.map(article => (
-          <ArticleItem key={article.id} article={article} />
+          <ArticleItem key={article.id} article={article} lang={lang} />
         ))}
       </div>
     </>

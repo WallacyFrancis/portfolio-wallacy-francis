@@ -4,18 +4,23 @@ import { ArticleFilters, ArticleFiltersFallback } from "@/components/article-fil
 import { PageLayout } from "@/components/page-layout";
 import { Box, BoxHeader, Spacer } from "@/components/ui";
 import { getArticles, toMeta } from "@/lib/articles";
+import { getPageContent } from "@/lib/content";
 
-export const metadata: Metadata = { title: "Software Engineering Notes" };
+export async function generateMetadata(): Promise<Metadata> {
+  const { ui } = await getPageContent();
+  return { title: ui.articles.metaTitle };
+}
 
-export default function ArticlesPage() {
+export default async function ArticlesPage() {
+  const { ui } = await getPageContent();
   const articles = getArticles().map(toMeta);
   return (
-    <PageLayout path="/articles" description="Notes on frontend engineering, architecture, and automation.">
+    <PageLayout title={ui.articles.title} description={ui.articles.description}>
       <Spacer />
       <Box>
-        <BoxHeader eyebrow="articles" />
+        <BoxHeader eyebrow={ui.articles.title} />
         {articles.length === 0 ? (
-          <p className="p-4 text-sm text-muted-foreground">No articles published yet.</p>
+          <p className="p-4 text-sm text-muted-foreground">{ui.articles.empty}</p>
         ) : (
           <Suspense fallback={<ArticleFiltersFallback articles={articles} />}>
             <ArticleFilters articles={articles} />

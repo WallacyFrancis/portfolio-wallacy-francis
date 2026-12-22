@@ -10,7 +10,7 @@ export const PROFILE = {
   role: "Frontend Software Engineer",
   slogan: "React, Next.js, TypeScript · Florianópolis, Brazil",
   avatar: "/avatar.jpg",
-  email: "wallacyfrancis07@gmail.com",
+  email: "wallacy_francis@hotmail.com",
   shellPath: "~/wallacy",
   terminal: [
     "build --stack react,nextjs,typescript",

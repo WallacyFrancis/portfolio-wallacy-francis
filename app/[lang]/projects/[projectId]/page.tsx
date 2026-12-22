@@ -8,6 +8,8 @@ import { ReadingProgress } from "@/components/scroll-widgets";
 import { Badge, Box, BoxContent, BoxHeader, LinkBtn, Spacer } from "@/components/ui";
 import { PROJECTS } from "@/content/projects";
 import { markdownToHtml } from "@/lib/markdown";
+import { getPageContent } from "@/lib/content";
+import { localePath } from "@/lib/i18n";
 
 type Props = { params: Promise<{ projectId: string }> };
 
@@ -16,21 +18,23 @@ export const generateStaticParams = () => PROJECTS.map(project => ({ projectId: 
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { projectId } = await params;
-  const project = PROJECTS.find(item => item.id === projectId);
+  const { projects } = await getPageContent();
+  const project = projects.find(item => item.id === projectId);
   return { title: project?.name, description: project?.description };
 }
 
 export default async function ProjectPage({ params }: Props) {
   const { projectId } = await params;
-  const project = PROJECTS.find(item => item.id === projectId);
+  const { lang, ui, projects } = await getPageContent();
+  const project = projects.find(item => item.id === projectId);
   if (!project) notFound();
 
   const { name, description, kind, role, period, technologies, image, preview, sourceCode } = project;
   const host = preview ? new URL(preview).host.replace(/^www\./, "") : undefined;
   const lists = [
-    { eyebrow: "main points", items: project.points },
-    { eyebrow: "what i worked on", items: project.workedOn },
-    { eyebrow: "what i learned", items: project.learned },
+    { eyebrow: ui.projects.points, items: project.points },
+    { eyebrow: ui.projects.workedOn, items: project.workedOn },
+    { eyebrow: ui.projects.learned, items: project.learned },
   ].filter(section => section.items.length > 0);
 
   return (
@@ -40,19 +44,19 @@ export default async function ProjectPage({ params }: Props) {
       <main className="mx-auto min-h-screen max-w-3xl" aria-label="Main content">
         <Spacer className="h-14">
           <div className="z-1 mx-2 mt-auto flex w-full items-center justify-between">
-            <LinkBtn label="Back to projects" tooltip="Back to projects" tooltipSide="right" iconOnly href="/projects">
+            <LinkBtn label={ui.projects.back} tooltip={ui.projects.back} tooltipSide="right" iconOnly href={localePath(lang, "/projects")}>
               <ArrowLeft />
             </LinkBtn>
             <div className="flex items-center gap-2">
               {sourceCode && (
-                <LinkBtn label="Source code on GitHub" external className="text-xs" variant="default" href={sourceCode}>
-                  Source
+                <LinkBtn label={ui.projects.sourceLabel} external className="text-xs" variant="default" href={sourceCode}>
+                  {ui.projects.source}
                   <GithubIcon className="size-3" />
                 </LinkBtn>
               )}
               {preview && (
-                <LinkBtn label="Open the live site" external className="text-xs" variant="default" href={preview}>
-                  Live site
+                <LinkBtn label={ui.projects.liveLabel} external className="text-xs" variant="default" href={preview}>
+                  {ui.projects.live}
                   <ExternalLink className="size-3" />
                 </LinkBtn>
               )}
@@ -74,13 +78,13 @@ export default async function ProjectPage({ params }: Props) {
           <>
             <Spacer />
             <Box>
-              <BoxHeader eyebrow="preview" />
+              <BoxHeader eyebrow={ui.projects.preview} />
               <BoxContent>
                 <a
                   href={preview}
                   target="_blank"
                   rel="noopener"
-                  aria-label={host ? `Open ${host} in a new tab` : undefined}
+                  aria-label={host ? `${ui.projects.openSite} ${host}` : undefined}
                   className="group block overflow-hidden rounded-lg border bg-muted/40 transition-colors hover:!border-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand motion-reduce:transition-none"
                 >
                   <div className="flex items-center gap-3 border-b px-3 py-2">
@@ -98,7 +102,7 @@ export default async function ProjectPage({ params }: Props) {
                     <div className="w-[42px]" aria-hidden="true" />
                   </div>
                   <div className="overflow-hidden">
-                    <img src={image} alt={`Screenshot of ${name}`} width={1280} height={800} loading="lazy"
+                    <img src={image} alt={`${ui.projects.screenshot} ${name}`} width={1280} height={800} loading="lazy"
                       className="aspect-[16/10] w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.02] motion-reduce:transition-none" />
                   </div>
                 </a>
@@ -109,7 +113,7 @@ export default async function ProjectPage({ params }: Props) {
 
         <Spacer />
         <Box>
-          <BoxHeader eyebrow={kind === "personal" ? "tech stack" : "technologies i worked with"} />
+          <BoxHeader eyebrow={kind === "personal" ? ui.projects.stack : ui.projects.workStack} />
           <BoxContent className="flex flex-wrap gap-1.5">
             {technologies.map(technology => (
               <Badge key={technology}>{technology}</Badge>

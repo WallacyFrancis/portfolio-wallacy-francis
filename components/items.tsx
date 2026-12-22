@@ -4,19 +4,16 @@ import { Badge, ListThumbnail } from "@/components/ui";
 import { markdownToHtml } from "@/lib/markdown";
 import type { ArticleMeta } from "@/lib/articles";
 import type { Project } from "@/content/projects";
+import { DATE_LOCALE, localePath, type Locale } from "@/lib/i18n";
 
-const dateFormat = new Intl.DateTimeFormat("en-GB", {
-  day: "2-digit",
-  month: "short",
-  year: "numeric",
-  timeZone: "UTC",
-});
+const formatDate = (lang: Locale, time: number) =>
+  new Intl.DateTimeFormat(DATE_LOCALE[lang], { day: "2-digit", month: "short", year: "numeric", timeZone: "UTC" }).format(time);
 
 const rowClass = "group flex cursor-pointer items-center border-t transition-colors hover:bg-muted/40";
 
-export function ArticleItem({ article }: { article: ArticleMeta }) {
+export function ArticleItem({ article, lang }: { article: ArticleMeta; lang: Locale }) {
   return (
-    <Link href={`/articles/${article.id}`} className={rowClass}>
+    <Link href={localePath(lang, `/articles/${article.id}`)} className={rowClass}>
       <NotebookPen className="mx-4.5 size-5 shrink-0 text-muted-foreground" />
       <div className="flex w-full min-w-0 items-start gap-4 border-l p-4">
         <div className="flex min-w-0 flex-1 flex-col gap-y-3">
@@ -28,7 +25,7 @@ export function ArticleItem({ article }: { article: ArticleMeta }) {
           <p className="line-clamp-2 text-xs leading-5 font-medium md:text-sm">{article.description}</p>
           <div className="flex flex-wrap items-center gap-1.5">
             <span className="mr-1 font-mono text-xs text-muted-foreground">
-              {dateFormat.format(article.published)} · {article.readTime}
+              {formatDate(lang, article.published)} · {article.readTime}
             </span>
             {article.tags.map(tag => (
               <Badge key={tag}>#{tag}</Badge>
@@ -43,9 +40,9 @@ export function ArticleItem({ article }: { article: ArticleMeta }) {
   );
 }
 
-export function ProjectItem({ project }: { project: Project }) {
+export function ProjectItem({ project, lang }: { project: Project; lang: Locale }) {
   return (
-    <Link href={`/projects/${project.id}`} className={rowClass}>
+    <Link href={localePath(lang, `/projects/${project.id}`)} className={rowClass}>
       <FolderCode className="mx-4.5 size-5 shrink-0 text-muted-foreground" />
       <div className="flex w-full min-w-0 items-start gap-4 border-l p-4">
         <div className="flex min-w-0 flex-1 flex-col gap-y-3">

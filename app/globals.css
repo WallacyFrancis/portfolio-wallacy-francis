@@ -1,6 +1,5 @@
 @import "tailwindcss";
 @plugin '@tailwindcss/typography';
-@custom-variant dark (&:where(.dark, .dark *));
 
 @import "./mdx.css";
 
@@ -68,39 +67,8 @@
   }
 }
 
+/* One fixed theme: graphite with blue wires and an amber accent. */
 :root {
-  --background: 215 40% 98%;
-  --foreground: 218 48% 14%;
-  --card: 0 0% 100%;
-  --card-foreground: 218 48% 14%;
-  --popover: 0 0% 100%;
-  --popover-foreground: 218 48% 14%;
-  --primary: 218 48% 14%;
-  --primary-foreground: 0 0% 98%;
-  --secondary: 214 38% 94%;
-  --secondary-foreground: 240 5.9% 10%;
-  --muted: 214 38% 94%;
-  --muted-foreground: 216 20% 40%;
-  --accent: 214 38% 94%;
-  --accent-foreground: 240 5.9% 10%;
-  --destructive: 0 84.2% 60.2%;
-  --destructive-foreground: 0 0% 98%;
-  --border: 214 35% 84%;
-  --input: 214 35% 84%;
-  --ring: 214 70% 40%;
-  --radius: 0.5rem;
-  --brand: 32 100% 29%;
-  --brand-fill: 37 100% 64%;
-  --chart-1: 12 76% 61%;
-  --chart-2: 173 58% 39%;
-  --chart-3: 197 37% 24%;
-  --chart-4: 43 74% 66%;
-  --chart-5: 27 87% 67%;
-  --wire: 214 65% 46%;
-}
-
-.dark {
-  color-scheme: dark;
   --background: 220 16% 8%;
   --foreground: 212 30% 94%;
   --card: 220 16% 10%;
@@ -128,61 +96,8 @@
   --chart-4: 280 65% 60%;
   --chart-5: 340 75% 55%;
   --wire: 213 42% 46%;
-}
-
-html {
-  --line-style: solid;
-}
-
-html[data-lines="dashed"] {
+  --radius: 0.5rem;
   --line-style: dashed;
-}
-
-html[data-corners="sharp"] {
-  --radius: 0px;
-  --radius-xs: 0px;
-  --radius-sm: 0px;
-  --radius-md: 0px;
-  --radius-lg: 0px;
-  --radius-xl: 0px;
-  --radius-2xl: 0px;
-  --radius-round: 0px;
-}
-
-html[data-accent="emerald"] {
-  --brand: 161 94% 24%;
-  --brand-fill: 158 64% 52%;
-}
-
-html[data-accent="blue"] {
-  --brand: 224 76% 48%;
-  --brand-fill: 213 94% 68%;
-}
-
-html[data-accent="violet"] {
-  --brand: 263 70% 50%;
-  --brand-fill: 255 92% 76%;
-}
-
-html[data-accent="rose"] {
-  --brand: 345 83% 41%;
-  --brand-fill: 351 95% 71%;
-}
-
-html.dark[data-accent="emerald"] {
-  --brand: 158 64% 52%;
-}
-
-html.dark[data-accent="blue"] {
-  --brand: 213 94% 68%;
-}
-
-html.dark[data-accent="violet"] {
-  --brand: 255 92% 76%;
-}
-
-html.dark[data-accent="rose"] {
-  --brand: 351 95% 71%;
 }
 
 *,
@@ -201,7 +116,7 @@ html.dark[data-accent="rose"] {
 
 html {
   @apply scroll-smooth;
-  color-scheme: light;
+  color-scheme: dark;
   background-color: hsl(var(--background));
   /* Dot grid, like schematic paper. */
   background-image: radial-gradient(
@@ -318,18 +233,6 @@ a:focus-visible {
 
 .copy-code svg {
   @apply size-3.5;
-}
-
-html.theme-transition::view-transition-old(root),
-html.theme-transition::view-transition-new(root) {
-  animation: none;
-  mix-blend-mode: normal;
-}
-
-html.theme-transition *,
-html.theme-transition *::before,
-html.theme-transition *::after {
-  transition: none !important;
 }
 
 @layer components {
@@ -490,30 +393,8 @@ html.theme-transition *::after {
 }
 
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  html[data-icon-motion="on"]
-    :is(a, button, label):hover
-    :is(svg, [data-wiggle]) {
+  :is(a, button, label):hover :is(svg, [data-wiggle]) {
     transform-origin: center;
     animation: icon-wiggle 550ms ease-in-out;
-  }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  [data-customizer][open] {
-    transition: translate 320ms cubic-bezier(0.2, 0.8, 0.2, 1);
-  }
-
-  @starting-style {
-    [data-customizer][open] {
-      translate: 0 100%;
-    }
-  }
-
-  @media (min-width: 40rem) {
-    @starting-style {
-      [data-customizer][open] {
-        translate: 100% 0;
-      }
-    }
   }
 }

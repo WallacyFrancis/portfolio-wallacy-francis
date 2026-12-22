@@ -3,8 +3,10 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, type ReactNode } from "react";
-import { CustomizerTrigger } from "@/components/customizer";
-import { NAV_LINKS, PROFILE } from "@/content/site";
+import { useI18n } from "@/components/i18n-provider";
+import { LanguageSwitcher } from "@/components/language-switcher";
+import { PROFILE } from "@/content/site";
+import { localePath, stripLocale } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
 type Morph = { source: HTMLElement; target: HTMLElement; clone: HTMLElement };
@@ -104,7 +106,8 @@ function useProfileMorph(ref: React.RefObject<HTMLElement | null>, pathname: str
 }
 
 export function NavbarShell({ className, children }: { className?: string; children: ReactNode }) {
-  const pathname = usePathname();
+  const pathname = stripLocale(usePathname());
+  const { lang, navLinks } = useI18n();
   const ref = useRef<HTMLElement>(null);
   useProfileMorph(ref, pathname);
 
@@ -118,7 +121,7 @@ export function NavbarShell({ className, children }: { className?: string; child
       )}
     >
       <div className="mx-auto flex max-w-3xl items-center justify-between gap-3 px-4 py-2">
-        <Link href="/" className="invisible flex min-w-0 items-center gap-2 group-data-[avatar-docked=true]/nav:visible">
+        <Link href={localePath(lang, "/")} className="invisible flex min-w-0 items-center gap-2 group-data-[avatar-docked=true]/nav:visible">
           <span aria-hidden="true" data-header-avatar className="size-7 shrink-0 rounded-md ring-1 ring-border ring-offset-1 ring-offset-background">
             <img src={PROFILE.avatar} alt="" width={28} height={28} className="size-7 rounded-md object-cover" />
           </span>
@@ -133,12 +136,12 @@ export function NavbarShell({ className, children }: { className?: string; child
 
         <div className="flex shrink-0 items-center gap-3 sm:gap-5">
           <div className="flex items-center justify-center gap-3 sm:gap-4">
-            {NAV_LINKS.map(link => {
+            {navLinks.map(link => {
               const active = link.href === "/" ? pathname === "/" : pathname.startsWith(link.href);
               return (
                 <Link
                   key={link.href}
-                  href={link.href}
+                  href={localePath(lang, link.href)}
                   className={cn(
                     "group relative flex flex-col items-center justify-center text-xs font-medium text-foreground/70 duration-150 hover:text-primary lg:text-sm",
                     link.href === "/" && "hidden sm:flex"
@@ -153,7 +156,7 @@ export function NavbarShell({ className, children }: { className?: string; child
           </div>
           <div className="flex items-center gap-1.5">
             {children}
-            <CustomizerTrigger />
+            <LanguageSwitcher />
           </div>
         </div>
       </div>

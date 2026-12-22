@@ -3,7 +3,7 @@
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { ChevronUp } from "lucide-react";
-import { HOME_SECTIONS } from "@/content/site";
+import { useI18n } from "@/components/i18n-provider";
 import { buttonVariants, cn } from "@/lib/utils";
 
 /** Runs `update` on scroll and resize. */
@@ -30,14 +30,15 @@ function useOnScroll(update: () => void) {
 
 export function BackToTop() {
   const [visible, setVisible] = useState(false);
+  const { ui } = useI18n();
   usePathname();
   useOnScroll(() => setVisible(window.scrollY >= window.innerHeight));
 
   return (
     <button
       type="button"
-      aria-label="Back to top"
-      data-tooltip="Back to top"
+      aria-label={ui.backToTop}
+      data-tooltip={ui.backToTop}
       data-tooltip-side="top"
       data-tooltip-align="end"
       onClick={() => window.scrollTo({ top: 0 })}
@@ -54,19 +55,20 @@ export function BackToTop() {
 
 export function SectionRail() {
   const [active, setActive] = useState(-1);
+  const { sections } = useI18n();
 
   useOnScroll(() => {
     const line = window.innerHeight * 0.35;
     let current = -1;
-    HOME_SECTIONS.forEach((section, index) => {
+    sections.forEach((section, index) => {
       const target = document.getElementById(section.id);
       if (target && target.getBoundingClientRect().top <= line) current = index;
     });
     if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) {
-      current = HOME_SECTIONS.length - 1;
+      current = sections.length - 1;
     }
     setActive(current);
-    HOME_SECTIONS.forEach((section, index) => {
+    sections.forEach((section, index) => {
       document.getElementById(section.id)?.toggleAttribute("data-reached", index <= current);
     });
   });
@@ -74,7 +76,7 @@ export function SectionRail() {
   return (
     <nav aria-label="Page sections" className="fixed top-1/2 left-6 z-40 hidden -translate-y-1/2 xl:block">
       <ol className="relative flex flex-col before:absolute before:top-4 before:bottom-4 before:left-[5px] before:w-px before:bg-[hsl(var(--wire)/0.55)]">
-        {HOME_SECTIONS.map((section, index) => (
+        {sections.map((section, index) => (
           <li key={section.id}>
             <a
               href={`#${section.id}`}
@@ -110,6 +112,7 @@ export function ReadingProgress() {
 }
 
 export function Toc({ headings }: { headings: { slug: string; text: string; depth: number }[] }) {
+  const { ui } = useI18n();
   const items = headings.filter(heading => heading.depth < 3);
   const [active, setActive] = useState(items[0]?.slug);
 
@@ -129,8 +132,8 @@ export function Toc({ headings }: { headings: { slug: string; text: string; dept
 
   return (
     <aside className="absolute top-0 left-full hidden h-full pl-6 xl:block">
-      <nav aria-label="On this page" className="sticky top-20 flex max-h-[calc(100dvh-12rem)] w-52 flex-col">
-        <p className="mb-3 shrink-0 font-mono text-xs text-muted-foreground">on this page</p>
+      <nav aria-label={ui.articles.onThisPage} className="sticky top-20 flex max-h-[calc(100dvh-12rem)] w-52 flex-col">
+        <p className="mb-3 shrink-0 font-mono text-xs text-muted-foreground">{ui.articles.onThisPage}</p>
         <div data-toc-scroll className="min-h-0 overflow-y-auto overscroll-contain pr-2 [scrollbar-width:thin]">
           <ul className="border-l !border-solid">
             {items.map(item => (

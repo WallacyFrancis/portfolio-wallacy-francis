@@ -2,7 +2,8 @@ import { ArrowUpRight, Briefcase, Check, Copy, FileText, Mail } from "lucide-rea
 import { TerminalLine } from "@/components/terminal-line";
 import { CopyEmail } from "@/components/copy-email";
 import { GithubIcon, LinkedinIcon, VerifiedIcon, XIcon } from "@/components/icons";
-import { PROFILE, PROFILE_LINKS } from "@/content/site";
+import type { PROFILE_LINKS } from "@/content/site";
+import { getPageContent } from "@/lib/content";
 
 const ICONS = {
   work: Briefcase,
@@ -13,7 +14,9 @@ const ICONS = {
   email: Mail,
 };
 
-function Port({ link }: { link: (typeof PROFILE_LINKS)[number] }) {
+type ProfileLink = (typeof PROFILE_LINKS)[number];
+
+function Port({ link }: { link: Omit<ProfileLink, "title"> & { title: string } }) {
   const Icon = ICONS[link.icon];
   return (
     <>
@@ -32,15 +35,16 @@ function Port({ link }: { link: (typeof PROFILE_LINKS)[number] }) {
   );
 }
 
-export function Profile() {
+export async function Profile() {
+  const { profile, profileLinks } = await getPageContent();
   return (
     <div className="px-4 pt-10">
       <div className="rounded-lg border !border-solid !border-[hsl(var(--wire)/0.55)] bg-card">
         <div className="flex items-center gap-4 p-4" data-profile>
           <div className="shrink-0" data-profile-avatar>
             <img
-              src={PROFILE.avatar}
-              alt={`${PROFILE.displayName}'s avatar`}
+              src={profile.avatar}
+              alt={`${profile.displayName}'s avatar`}
               width={112}
               height={112}
               className="size-20 rounded-lg object-cover sm:size-28"
@@ -49,19 +53,19 @@ export function Profile() {
           <div className="min-w-0">
             <h1 className="text-2xl font-black sm:text-3xl">
               <span data-profile-name className="inline-flex">
-                {PROFILE.displayName}
+                {profile.displayName}
               </span>
             </h1>
             <div data-profile-fade>
-              <p className="mt-1 text-base">{PROFILE.role}</p>
-              <p className="mt-2 font-mono text-xs text-muted-foreground">{PROFILE.slogan}</p>
+              <p className="mt-1 text-base">{profile.role}</p>
+              <p className="mt-2 font-mono text-xs text-muted-foreground">{profile.slogan}</p>
             </div>
           </div>
         </div>
 
         <ul className="divide-y border-t">
-          {PROFILE_LINKS.map(link => (
-            <li key={link.title}>
+          {profileLinks.map(link => (
+            <li key={link.icon}>
               {"copy" in link ? (
                 <CopyEmail email={link.copy}>
                   <Port link={link} />

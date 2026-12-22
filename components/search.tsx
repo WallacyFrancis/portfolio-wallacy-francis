@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Briefcase, CornerDownLeft, ExternalLink, FileText, FolderCode, Hash, NotebookPen, Search as SearchIcon, TextSearch } from "lucide-react";
+import { useI18n } from "@/components/i18n-provider";
 import type { SearchEntry } from "@/lib/search";
 import { cn, iconButtonGhostClass } from "@/lib/utils";
 
@@ -44,7 +45,7 @@ function search(entries: SearchEntry[], query: string): { group: string; rows: R
       const start = Math.max(0, at - 30);
       return [{ ...entry, icon: "content", excerpt: [text.slice(start, at), text.slice(at, at + needle.length), text.slice(at + needle.length, at + 80)] }];
     });
-    groups.push({ group: "in articles & projects", rows: content.slice(0, 6) });
+    groups.push({ group: "content", rows: content.slice(0, 6) });
   }
 
   return groups.filter(({ rows }) => rows.length > 0);
@@ -54,6 +55,8 @@ const kbd = "rounded-sm border !border-solid px-1";
 
 export function Search({ entries }: { entries: SearchEntry[] }) {
   const router = useRouter();
+  const { ui } = useI18n();
+  const text = ui.search;
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [query, setQuery] = useState("");
   const [active, setActive] = useState(0);
@@ -104,10 +107,10 @@ export function Search({ entries }: { entries: SearchEntry[] }) {
       <button
         type="button"
         onClick={open}
-        aria-label="Search the site"
+        aria-label={text.title}
         aria-haspopup="dialog"
         aria-keyshortcuts="Control+K Meta+K"
-        data-tooltip={mac ? "Search · ⌘K" : "Search · Ctrl K"}
+        data-tooltip={`${text.button} · ${mac ? "⌘K" : "Ctrl K"}`}
         data-tooltip-align="end"
         className={cn(iconButtonGhostClass, "group")}
       >
@@ -116,7 +119,7 @@ export function Search({ entries }: { entries: SearchEntry[] }) {
 
       <dialog
         ref={dialogRef}
-        aria-label="Search the site"
+        aria-label={text.title}
         onClick={event => event.target === dialogRef.current && close()}
         className="m-auto mt-[8vh] w-[min(620px,calc(100vw-2rem))] overflow-hidden rounded-xl border !border-solid bg-background p-0 text-foreground shadow-2xl backdrop:bg-background/70 backdrop:backdrop-blur-sm sm:mt-[12vh]"
       >
@@ -125,12 +128,12 @@ export function Search({ entries }: { entries: SearchEntry[] }) {
           <input
             type="text"
             role="combobox"
-            aria-label="Search pages, sections and content"
+            aria-label={text.input}
             aria-expanded="true"
             aria-controls="search-results"
             aria-autocomplete="list"
             aria-activedescendant={rows.length ? `search-option-${active}` : undefined}
-            placeholder="Search articles, projects and pages…"
+            placeholder={text.placeholder}
             autoComplete="off"
             spellCheck={false}
             value={query}
@@ -154,15 +157,15 @@ export function Search({ entries }: { entries: SearchEntry[] }) {
           <kbd className="rounded-sm border !border-solid px-1.5 py-0.5 font-mono text-[11px] text-muted-foreground">esc</kbd>
         </div>
 
-        <div id="search-results" role="listbox" aria-label="Results" className="max-h-[min(60vh,460px)] overflow-y-auto overscroll-contain p-2">
+        <div id="search-results" role="listbox" aria-label={text.results} className="max-h-[min(60vh,460px)] overflow-y-auto overscroll-contain p-2">
           {groups.map(({ group, rows: groupRows }) => {
             const start = offset;
             offset += groupRows.length;
             return (
-              <div key={group} role="group" aria-label={group} className="not-first:mt-2">
+              <div key={group} role="group" aria-label={text.groups[group as keyof typeof text.groups]} className="not-first:mt-2">
                 <div className="px-3 pt-2 pb-1 font-mono text-[11px] text-muted-foreground">
                   <span className="text-brand">{"// "}</span>
-                  {group}
+                  {text.groups[group as keyof typeof text.groups]}
                 </div>
                 {groupRows.map((row, i) => {
                   const index = start + i;
@@ -204,13 +207,13 @@ export function Search({ entries }: { entries: SearchEntry[] }) {
         </div>
 
         <p aria-live="polite" className="px-4 pb-4 font-mono text-xs text-muted-foreground empty:hidden">
-          {query.trim() && rows.length === 0 ? `no matches for “${query.trim()}”` : ""}
+          {query.trim() && rows.length === 0 ? `${text.empty} “${query.trim()}”` : ""}
         </p>
 
         <div className="hidden items-center gap-4 border-t !border-solid px-4 py-2 font-mono text-[11px] text-muted-foreground sm:flex">
-          <span className="flex items-center gap-1.5"><kbd className={kbd}>↑</kbd><kbd className={kbd}>↓</kbd> move</span>
-          <span className="flex items-center gap-1.5"><kbd className={kbd}>↵</kbd> open</span>
-          <span className="flex items-center gap-1.5"><kbd className={kbd}>esc</kbd> close</span>
+          <span className="flex items-center gap-1.5"><kbd className={kbd}>↑</kbd><kbd className={kbd}>↓</kbd> {text.move}</span>
+          <span className="flex items-center gap-1.5"><kbd className={kbd}>↵</kbd> {text.open}</span>
+          <span className="flex items-center gap-1.5"><kbd className={kbd}>esc</kbd> {text.close}</span>
         </div>
       </dialog>
     </>

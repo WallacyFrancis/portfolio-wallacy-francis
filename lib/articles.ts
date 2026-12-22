@@ -40,7 +40,7 @@ export function getArticles(): Article[] {
         tags: (data.tags ?? []) as string[],
         image: data.image ? String(data.image) : undefined,
         draft: Boolean(data.draft),
-        readTime: `${Math.max(1, Math.ceil(words / 200))} min read`,
+        readTime: `${Math.max(1, Math.ceil(words / 200))} min`,
         body: content,
       };
     })
