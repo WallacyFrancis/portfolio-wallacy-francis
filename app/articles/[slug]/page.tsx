@@ -7,7 +7,7 @@ import { Footer } from "@/components/footer";
 import { ArticleItem } from "@/components/items";
 import { Navbar } from "@/components/navbar";
 import { ReadingProgress, Toc } from "@/components/scroll-widgets";
-import { Box, BoxContent, BoxHeader, LinkBtn, Pattern } from "@/components/ui";
+import { Box, BoxContent, BoxHeader, LinkBtn, Spacer } from "@/components/ui";
 import { getArticles, renderArticle, toMeta } from "@/lib/articles";
 import { capitalizeFirstLetter } from "@/lib/utils";
 
@@ -44,20 +44,20 @@ export default async function ArticlePage({ params }: Props) {
       <Navbar className="top-1" />
       <main aria-label="Main content" className="min-h-screen">
         <div className="mx-auto max-w-3xl">
-          <Pattern className="h-14">
+          <Spacer className="h-14">
             <LinkBtn label="Back to articles" tooltip="Back to articles" tooltipSide="right" iconOnly className="absolute bottom-2 left-2 z-1" href="/articles">
               <ArrowLeft />
             </LinkBtn>
-          </Pattern>
+          </Spacer>
           <Box>
             <BoxHeader className="font-mono text-sm text-muted-foreground">
               {dateFormat.format(article.published).replace(/\//g, ".")} • {article.readTime}
             </BoxHeader>
-            <Pattern className="screen-line-after" />
+            <Spacer />
             <BoxHeader>
               <h1 className="text-2xl !font-black md:text-3xl">{capitalizeFirstLetter(article.title)}</h1>
             </BoxHeader>
-            <Pattern />
+            <Spacer />
           </Box>
         </div>
 
@@ -73,8 +73,8 @@ export default async function ArticlePage({ params }: Props) {
         <div className="mx-auto max-w-3xl">
           {(prev || next) && (
             <>
-              <Pattern />
-              <nav aria-label="More articles" className="grid divide-y sm:grid-cols-2 sm:divide-x sm:divide-y-0 md:border-x">
+              <Spacer />
+              <nav aria-label="More articles" className="grid divide-y sm:grid-cols-2 sm:divide-x sm:divide-y-0">
                 {prev ? (
                   <Link href={`/articles/${prev.id}`} className="group flex flex-col gap-1 p-4 transition-colors hover:bg-muted/40">
                     <span className="flex items-center gap-1 font-mono text-xs text-muted-foreground">
@@ -100,7 +100,7 @@ export default async function ArticlePage({ params }: Props) {
           )}
           {inSeries.length > 0 && (
             <>
-              <Pattern />
+              <Spacer />
               <Box>
                 <BoxHeader className="pb-4" eyebrow={`more in ${article.series}`} />
                 <div className="flex w-full flex-col">
@@ -111,7 +111,7 @@ export default async function ArticlePage({ params }: Props) {
               </Box>
             </>
           )}
-          <Pattern />
+          <Spacer />
         </div>
       </main>
       <Footer />

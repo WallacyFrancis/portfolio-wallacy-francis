@@ -4,7 +4,6 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, type ReactNode } from "react";
 import { CustomizerTrigger } from "@/components/customizer";
-import { VerifiedIcon } from "@/components/icons";
 import { NAV_LINKS, PROFILE } from "@/content/site";
 import { cn } from "@/lib/utils";
 
@@ -114,14 +113,14 @@ export function NavbarShell({ className, children }: { className?: string; child
       ref={ref}
       data-avatar-docked={pathname !== "/"}
       className={cn(
-        "group/nav screen-line-after sticky top-0 z-50 w-full bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60",
+        "group/nav sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60",
         className
       )}
     >
-      <div className="mx-auto flex max-w-3xl items-center justify-between gap-3 px-4 py-2 md:border-x">
+      <div className="mx-auto flex max-w-3xl items-center justify-between gap-3 px-4 py-2">
         <Link href="/" className="invisible flex min-w-0 items-center gap-2 group-data-[avatar-docked=true]/nav:visible">
-          <span aria-hidden="true" data-header-avatar className="size-7 shrink-0 rounded-full ring-1 ring-border ring-offset-1 ring-offset-background">
-            <img src={PROFILE.avatar} alt="" width={28} height={28} className="size-7 rounded-full object-cover" />
+          <span aria-hidden="true" data-header-avatar className="size-7 shrink-0 rounded-md ring-1 ring-border ring-offset-1 ring-offset-background">
+            <img src={PROFILE.avatar} alt="" width={28} height={28} className="size-7 rounded-md object-cover" />
           </span>
           <span
             data-header-name
@@ -129,7 +128,6 @@ export function NavbarShell({ className, children }: { className?: string; child
             className="inline-flex min-w-0 items-center gap-x-[0.33em] text-sm font-black whitespace-nowrap sm:text-lg"
           >
             {PROFILE.displayName}
-            <VerifiedIcon className="size-[0.667em] shrink-0 text-brand" />
           </span>
         </Link>
 

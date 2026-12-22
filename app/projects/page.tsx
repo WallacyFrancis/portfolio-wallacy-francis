@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { ProjectItem } from "@/components/items";
 import { PageLayout } from "@/components/page-layout";
-import { Box, BoxHeader, Pattern } from "@/components/ui";
+import { Box, BoxHeader, Spacer } from "@/components/ui";
 import { PROJECTS } from "@/content/projects";
 
 export const metadata: Metadata = { title: "My Projects" };
@@ -18,7 +18,7 @@ export default function ProjectsPage() {
         if (!projects.length) return null;
         return (
           <div key={group.id}>
-            <Pattern />
+            <Spacer />
             <Box>
               <BoxHeader className="pb-4" eyebrow={group.eyebrow} id={group.id} />
               {projects.map(project => (
@@ -28,7 +28,7 @@ export default function ProjectsPage() {
           </div>
         );
       })}
-      <Pattern />
+      <Spacer />
     </PageLayout>
   );
 }

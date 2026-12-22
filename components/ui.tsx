@@ -5,11 +5,7 @@ import { buttonVariants, cn, iconButtonClass } from "@/lib/utils";
 type Base = { className?: string; children?: ReactNode };
 
 export function Box({ className, children }: Base) {
-  return (
-    <section className={cn("md:border-x", className)} data-reveal="true">
-      {children}
-    </section>
-  );
+  return <section className={className}>{children}</section>;
 }
 
 export function BoxHeader({
@@ -21,11 +17,13 @@ export function BoxHeader({
 }: Base & { eyebrow?: string; id?: string; level?: 1 | 2 }) {
   const Heading = level === 1 ? "h1" : "h2";
   return (
-    <div className={cn("relative px-4", eyebrow ? "pt-4" : "py-2", className)}>
+    <div className={cn("px-4", eyebrow ? "pt-4" : "py-2", className)}>
       {eyebrow && (
-        <Heading id={id} className="scroll-mt-20 !font-mono text-sm font-normal text-muted-foreground">
-          <span className="text-brand">{"//"}</span> {eyebrow}
-        </Heading>
+        <div>
+          <Heading id={id} className="scroll-mt-20 text-xl font-semibold first-letter:uppercase">
+            {eyebrow}
+          </Heading>
+        </div>
       )}
       {children}
     </div>
@@ -36,20 +34,8 @@ export function BoxContent({ className, children }: Base) {
   return <div className={cn("p-4 text-sm", className)}>{children}</div>;
 }
 
-export function Pattern({ className, children }: Base) {
-  return (
-    <div
-      className={cn(
-        "screen-line-before screen-line-after relative flex h-4 w-full md:border-x",
-        "before:absolute before:-left-[100vw] before:h-full before:w-[200vw]",
-        "before:bg-[image:radial-gradient(var(--pattern-foreground)_2px,_transparent_2px)] before:bg-[size:15px_15px]",
-        "before:[--pattern-foreground:var(--color-black)]/5 dark:before:[--pattern-foreground:var(--color-white)]/5",
-        className
-      )}
-    >
-      {children}
-    </div>
-  );
+export function Spacer({ className, children }: Base) {
+  return <div className={cn("relative flex h-8 w-full", className)}>{children}</div>;
 }
 
 export function Badge({ children }: Base) {

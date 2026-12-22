@@ -69,56 +69,57 @@
 }
 
 :root {
-  --background: 0 0% 100%;
-  --foreground: 240 10% 3.9%;
+  --background: 215 40% 98%;
+  --foreground: 218 48% 14%;
   --card: 0 0% 100%;
-  --card-foreground: 240 10% 3.9%;
+  --card-foreground: 218 48% 14%;
   --popover: 0 0% 100%;
-  --popover-foreground: 240 10% 3.9%;
-  --primary: 240 5.9% 10%;
+  --popover-foreground: 218 48% 14%;
+  --primary: 218 48% 14%;
   --primary-foreground: 0 0% 98%;
-  --secondary: 240 4.8% 95.9%;
+  --secondary: 214 38% 94%;
   --secondary-foreground: 240 5.9% 10%;
-  --muted: 240 4.8% 95.9%;
-  --muted-foreground: 240 3.8% 46.1%;
-  --accent: 240 4.8% 95.9%;
+  --muted: 214 38% 94%;
+  --muted-foreground: 216 20% 40%;
+  --accent: 214 38% 94%;
   --accent-foreground: 240 5.9% 10%;
   --destructive: 0 84.2% 60.2%;
   --destructive-foreground: 0 0% 98%;
-  --border: 240 5.9% 90%;
-  --input: 240 5.9% 90%;
-  --ring: 240 5.9% 10%;
+  --border: 214 35% 84%;
+  --input: 214 35% 84%;
+  --ring: 214 70% 40%;
   --radius: 0.5rem;
-  --brand: 35 100% 30%;
+  --brand: 32 100% 29%;
   --brand-fill: 37 100% 64%;
   --chart-1: 12 76% 61%;
   --chart-2: 173 58% 39%;
   --chart-3: 197 37% 24%;
   --chart-4: 43 74% 66%;
   --chart-5: 27 87% 67%;
+  --wire: 214 65% 46%;
 }
 
 .dark {
   color-scheme: dark;
-  --background: 0 0% 3%;
-  --foreground: 0 0% 98%;
-  --card: 240 10% 3.9%;
-  --card-foreground: 0 0% 98%;
-  --popover: 240 10% 3.9%;
-  --popover-foreground: 0 0% 98%;
-  --primary: 0 0% 98%;
+  --background: 220 16% 8%;
+  --foreground: 212 30% 94%;
+  --card: 220 16% 10%;
+  --card-foreground: 212 30% 94%;
+  --popover: 220 16% 10%;
+  --popover-foreground: 212 30% 94%;
+  --primary: 212 30% 94%;
   --primary-foreground: 240 5.9% 10%;
-  --secondary: 240 3.7% 15.9%;
+  --secondary: 218 18% 15%;
   --secondary-foreground: 0 0% 98%;
-  --muted: 240 3.7% 15.9%;
-  --muted-foreground: 240 5% 64.9%;
-  --accent: 240 3.7% 15.9%;
+  --muted: 218 18% 15%;
+  --muted-foreground: 215 16% 66%;
+  --accent: 218 18% 15%;
   --accent-foreground: 0 0% 98%;
   --destructive: 0 62.8% 30.6%;
   --destructive-foreground: 0 0% 98%;
-  --border: 240 3.7% 19%;
-  --input: 240 3.7% 15.9%;
-  --ring: 240 4.9% 83.9%;
+  --border: 217 22% 20%;
+  --input: 217 22% 20%;
+  --ring: 212 60% 75%;
   --brand: 37 100% 64%;
   --brand-fill: 37 100% 64%;
   --chart-1: 220 70% 50%;
@@ -126,14 +127,15 @@
   --chart-3: 30 80% 55%;
   --chart-4: 280 65% 60%;
   --chart-5: 340 75% 55%;
+  --wire: 213 42% 46%;
 }
 
 html {
-  --line-style: dashed;
+  --line-style: solid;
 }
 
-html[data-lines="solid"] {
-  --line-style: solid;
+html[data-lines="dashed"] {
+  --line-style: dashed;
 }
 
 html[data-corners="sharp"] {
@@ -201,11 +203,18 @@ html {
   @apply scroll-smooth;
   color-scheme: light;
   background-color: hsl(var(--background));
+  /* Dot grid, like schematic paper. */
+  background-image: radial-gradient(
+    hsl(var(--wire) / 0.22) 1px,
+    transparent 1.5px
+  );
+  background-size: 24px 24px;
+  background-position: top center;
   font-family: "Geist Sans", sans-serif;
 }
 
 body {
-  @apply overscroll-none bg-background text-foreground;
+  @apply overscroll-none text-foreground;
   font-synthesis-weight: none;
   text-rendering: optimizeLegibility;
 }
@@ -235,28 +244,52 @@ pre {
   border-radius: 5px;
 }
 
-@utility screen-line-before {
-  @apply relative before:absolute before:top-0 before:-left-[100vw] before:h-0 before:w-[200vw] before:border-t before:border-border;
+/*
+ * Home page schematic: one wire runs down the left of the sections, with a node
+ * on each heading. SectionRail marks the headings already reached.
+ */
+.schema > section {
+  position: relative;
+  padding-left: 2.5rem;
 }
 
-@utility screen-line-after {
-  @apply relative after:absolute after:bottom-0 after:-left-[100vw] after:h-0 after:w-[200vw] after:border-b after:border-border;
+.schema > section::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 1.75rem;
+  width: 1px;
+  background: hsl(var(--wire) / 0.55);
 }
 
-@keyframes reveal {
-  from {
-    translate: 0 16px;
-  }
+.schema > section:last-of-type::before {
+  bottom: auto;
+  height: 2.25rem;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) {
-    [data-reveal="true"] {
-      animation: reveal linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 160px;
-    }
-  }
+.schema h2[id] {
+  position: relative;
+}
+
+.schema h2[id]::before {
+  content: "";
+  position: absolute;
+  /* Back from the heading to the wire. */
+  left: calc(-1.75rem - 5px);
+  top: 50%;
+  width: 11px;
+  height: 11px;
+  translate: 0 -50%;
+  border: 1.5px solid hsl(var(--wire));
+  border-radius: var(--radius-round);
+  background: hsl(var(--background));
+  transition: background-color 250ms ease-out, border-color 250ms ease-out;
+}
+
+.schema h2[data-reached]::before {
+  border-color: hsl(var(--brand));
+  background: hsl(var(--brand-fill));
 }
 
 ::selection {

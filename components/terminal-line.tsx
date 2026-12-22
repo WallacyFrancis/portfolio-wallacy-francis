@@ -1,15 +1,14 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Pattern } from "@/components/ui";
-import { PROFILE, SITE } from "@/content/site";
+import { PROFILE } from "@/content/site";
 import { TOKEN_CLASSES, tokenize } from "@/lib/terminal";
 
 const TYPE_DELAY = 55;
 const ERASE_DELAY = 22;
 const HOLD_DELAY = 2600;
 
-export function Banner({ year }: { year: number }) {
+export function TerminalLine() {
   const commands = PROFILE.terminal;
   const [text, setText] = useState(commands[0]);
   const [typing, setTyping] = useState(false);
@@ -49,26 +48,20 @@ export function Banner({ year }: { year: number }) {
   }, [commands]);
 
   return (
-    <Pattern className="h-36 flex-col justify-between px-4 py-3 font-mono">
-      <div className="relative z-1 flex w-full items-center justify-between text-xs text-muted-foreground">
-        <span>{SITE.domain}</span>
-        <span>v{year}</span>
-      </div>
-      <p className="relative z-1 text-xl md:text-3xl">
-        <span className="sr-only">{commands.map(command => `${PROFILE.shellPath} $ ${command}`).join(". ")}</span>
-        <span aria-hidden="true">
-          <span className="text-brand">{PROFILE.shellPath}</span> <span className="text-muted-foreground">$</span>{" "}
-          {tokenize(text).map((token, index) => (
-            <span key={index} className={TOKEN_CLASSES[token.kind]}>
-              {token.text}
-            </span>
-          ))}
-          <span
-            data-typing={typing}
-            className="ml-1 inline-block h-[0.9em] w-[0.55ch] translate-y-[0.1em] animate-blink bg-brand-fill data-[typing=true]:animate-none motion-reduce:animate-none"
-          />
-        </span>
-      </p>
-    </Pattern>
+    <p className="border-t px-4 py-2.5 font-mono text-xs sm:text-sm">
+      <span className="sr-only">{commands.map(command => `${PROFILE.shellPath} $ ${command}`).join(". ")}</span>
+      <span aria-hidden="true">
+        <span className="text-muted-foreground">$</span>{" "}
+        {tokenize(text).map((token, index) => (
+          <span key={index} className={TOKEN_CLASSES[token.kind]}>
+            {token.text}
+          </span>
+        ))}
+        <span
+          data-typing={typing}
+          className="ml-1 inline-block h-[0.9em] w-[0.55ch] translate-y-[0.1em] animate-blink bg-brand-fill data-[typing=true]:animate-none motion-reduce:animate-none"
+        />
+      </span>
+    </p>
   );
 }

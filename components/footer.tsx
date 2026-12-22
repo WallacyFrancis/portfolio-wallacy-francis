@@ -7,7 +7,7 @@ const ICONS = { github: GithubIcon, linkedin: LinkedinIcon, x: XIcon };
 export function Footer() {
   return (
     <footer className="w-full border-t md:border-b">
-      <div className="mx-auto flex max-w-3xl flex-col-reverse items-center justify-between gap-4 px-4 py-3 md:border-x lg:flex-row">
+      <div className="mx-auto flex max-w-3xl flex-col-reverse items-center justify-between gap-4 px-4 py-3 lg:flex-row">
         <p className="text-sm text-foreground/70">
           Built by <span className="font-medium text-primary">{SITE.name}</span> • design based on{" "}
           <a href="https://github.com/Louai-Zokerburg/louai" className="link-inline font-medium text-primary">

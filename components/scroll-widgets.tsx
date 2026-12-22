@@ -66,23 +66,26 @@ export function SectionRail() {
       current = HOME_SECTIONS.length - 1;
     }
     setActive(current);
+    HOME_SECTIONS.forEach((section, index) => {
+      document.getElementById(section.id)?.toggleAttribute("data-reached", index <= current);
+    });
   });
 
   return (
-    <nav aria-label="Page sections" className="fixed top-1/2 left-6 z-40 hidden -translate-y-1/2 rounded-lg border !border-solid bg-background p-2 xl:block">
-      <ol className="flex flex-col gap-0.5">
+    <nav aria-label="Page sections" className="fixed top-1/2 left-6 z-40 hidden -translate-y-1/2 xl:block">
+      <ol className="relative flex flex-col before:absolute before:top-4 before:bottom-4 before:left-[5px] before:w-px before:bg-[hsl(var(--wire)/0.55)]">
         {HOME_SECTIONS.map((section, index) => (
           <li key={section.id}>
             <a
               href={`#${section.id}`}
               aria-current={index === active ? "true" : undefined}
-              className="group/item flex items-center gap-3 rounded-md py-1.5 pr-2 pl-2.5 font-mono text-sm text-muted-foreground transition-colors hover:bg-muted/60 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand aria-[current=true]:bg-muted/60 aria-[current=true]:text-foreground motion-reduce:transition-none"
+              className="group/item relative flex h-8 items-center gap-3 font-mono text-xs text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand aria-[current=true]:text-foreground motion-reduce:transition-none"
             >
-              <span className="text-xs text-muted-foreground group-aria-[current=true]/item:text-brand">{String(index + 1).padStart(2, "0")}</span>
-              <span className="flex-1">{section.label}</span>
-              <span className="flex w-10 justify-end">
-                <span className="h-0.5 w-4 rounded-round bg-muted-foreground/60 transition-[width,height,background-color] duration-300 ease-out group-hover/item:w-6 group-hover/item:bg-foreground group-aria-[current=true]/item:h-1 group-aria-[current=true]/item:w-10 group-aria-[current=true]/item:bg-brand-fill motion-reduce:transition-none" />
-              </span>
+              <span
+                data-reached={index <= active || undefined}
+                className="size-[11px] shrink-0 rounded-round border-[1.5px] !border-solid !border-[hsl(var(--wire))] bg-background transition-colors data-[reached]:!border-brand data-[reached]:bg-brand-fill"
+              />
+              {section.label}
             </a>
           </li>
         ))}
@@ -127,7 +130,7 @@ export function Toc({ headings }: { headings: { slug: string; text: string; dept
   return (
     <aside className="absolute top-0 left-full hidden h-full pl-6 xl:block">
       <nav aria-label="On this page" className="sticky top-20 flex max-h-[calc(100dvh-12rem)] w-52 flex-col">
-        <p className="mb-3 shrink-0 font-mono text-xs text-muted-foreground"><span className="text-brand">{"//"}</span> on this page</p>
+        <p className="mb-3 shrink-0 font-mono text-xs text-muted-foreground">on this page</p>
         <div data-toc-scroll className="min-h-0 overflow-y-auto overscroll-contain pr-2 [scrollbar-width:thin]">
           <ul className="border-l !border-solid">
             {items.map(item => (

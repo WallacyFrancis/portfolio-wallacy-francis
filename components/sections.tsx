@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { Box, BoxContent, BoxHeader, Pattern } from "@/components/ui";
+import { Box, BoxContent, BoxHeader } from "@/components/ui";
 import { ArticleItem, ProjectItem } from "@/components/items";
 import { PositionItem } from "@/components/position-item";
 import { EXPERIENCES, PROFILE } from "@/content/site";
@@ -96,7 +96,6 @@ export function LatestArticles() {
         </div>
         <SeeAll href="/articles" label="all articles" />
       </Box>
-      <Pattern />
     </>
   );
 }

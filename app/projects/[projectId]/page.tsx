@@ -5,7 +5,7 @@ import { Footer } from "@/components/footer";
 import { GithubIcon } from "@/components/icons";
 import { Navbar } from "@/components/navbar";
 import { ReadingProgress } from "@/components/scroll-widgets";
-import { Badge, Box, BoxContent, BoxHeader, LinkBtn, Pattern } from "@/components/ui";
+import { Badge, Box, BoxContent, BoxHeader, LinkBtn, Spacer } from "@/components/ui";
 import { PROJECTS } from "@/content/projects";
 import { markdownToHtml } from "@/lib/markdown";
 
@@ -38,7 +38,7 @@ export default async function ProjectPage({ params }: Props) {
       <ReadingProgress />
       <Navbar className="top-1" />
       <main className="mx-auto min-h-screen max-w-3xl" aria-label="Main content">
-        <Pattern className="h-14">
+        <Spacer className="h-14">
           <div className="z-1 mx-2 mt-auto flex w-full items-center justify-between">
             <LinkBtn label="Back to projects" tooltip="Back to projects" tooltipSide="right" iconOnly href="/projects">
               <ArrowLeft />
@@ -58,7 +58,7 @@ export default async function ProjectPage({ params }: Props) {
               )}
             </div>
           </div>
-        </Pattern>
+        </Spacer>
 
         <Box>
           <BoxHeader className="pt-4">
@@ -72,7 +72,7 @@ export default async function ProjectPage({ params }: Props) {
 
         {image && (
           <>
-            <Pattern />
+            <Spacer />
             <Box>
               <BoxHeader eyebrow="preview" />
               <BoxContent>
@@ -107,7 +107,7 @@ export default async function ProjectPage({ params }: Props) {
           </>
         )}
 
-        <Pattern />
+        <Spacer />
         <Box>
           <BoxHeader eyebrow={kind === "personal" ? "tech stack" : "technologies i worked with"} />
           <BoxContent className="flex flex-wrap gap-1.5">
@@ -119,7 +119,7 @@ export default async function ProjectPage({ params }: Props) {
 
         {lists.map(section => (
           <div key={section.eyebrow}>
-            <Pattern />
+            <Spacer />
             <Box>
               <BoxHeader eyebrow={section.eyebrow} />
               <BoxContent>
@@ -131,7 +131,7 @@ export default async function ProjectPage({ params }: Props) {
             </Box>
           </div>
         ))}
-        <Pattern />
+        <Spacer />
       </main>
       <Footer />
     </>
